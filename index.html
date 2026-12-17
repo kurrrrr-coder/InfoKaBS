@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InfoKaBS - Dari Daerah, untuk Semua</title>
+    <meta name="description"
+        content="InfoKaBS menyajikan berita daerah, nasional, olahraga, teknologi, dan informasi aktual lainnya.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="InfoKaBS - Dari Daerah untuk Semua">
+            </a>
+
+            <div class="header-info">
+                <div class="date" id="currentDate"></div>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Cari berita di sini..." id="searchInput">
+                    <button id="searchBtn">⌕</button>
+                </div>
+
+                <div class="social-media">
+                    <a href="#" title="YouTube">▶</a>
+                    <a href="#" title="Instagram">◎</a>
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="X">𝕏</a>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <a href="index.html" class="home-btn">⌂</a>
+
+            <a href="#" data-category="all">News</a>
+            <a href="#" data-category="Daerah">Daerah</a>
+            <a href="#" data-category="Nasional">Nasional</a>
+            <a href="#" data-category="Olahraga">Olahraga</a>
+            <a href="#" data-category="Education">Education</a>
+            <a href="#" data-category="Entertainment">Entertainment</a>
+            <a href="#" data-category="Viral">Viral</a>
+            <a href="#" data-category="Lifestyle">Lifestyle</a>
+            <a href="#" data-category="Teknologi">Teknologi</a>
+            <a href="#" data-category="Relationship">Relationship</a>
+            <a href="#" data-category="Lainnya">Lainnya</a>
+
+        </div>
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+        <!-- LEFT CONTENT -->
+        <section class="main-content">
+
+            <!-- HEADLINE -->
+
+            <!-- HEADLINE -->
+            <section class="headline">
+
+                <a href="#" id="headlineLink" class="headline-image">
+
+                    <img id="headlineImage"
+                        src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1400&q=85"
+                        alt="Berita utama">
+
+                    <div class="headline-overlay">
+
+                        <span class="category" id="headlineCategory">
+                            InfoKaBS
+                        </span>
+
+                        <h2 id="headlineTitle">
+                            Selamat Datang di InfoKaBS,
+                            Portal Berita Dari Daerah untuk Semua
+                        </h2>
+
+                        <div class="article-info">
+                            <span id="headlineDate"></span>
+                            <span>•</span>
+                            <span id="headlineReadTime">4 Menit Baca</span>
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </section>
+
+
+
+            <!-- TRENDING NEWS -->
+            <section class="trending-section">
+
+                <div class="trending-heading">
+                    <h2>🔥 Sedang Trending</h2>
+
+                    <div class="trending-filters">
+                        <button class="active" data-period="today">Hari Ini</button>
+                        <button data-period="week">7 Hari</button>
+                        <button data-period="month">30 Hari</button>
+                    </div>
+                </div>
+
+                <div id="trendingNews">
+                    <p>Memuat berita trending...</p>
+                </div>
+
+            </section>
+
+
+
+            <!-- LATEST NEWS -->
+            <section class="latest-news">
+
+                <div class="section-title">
+                    <h2>Berita Terbaru</h2>
+                    <a href="#">Lihat Semua →</a>
+                </div>
+
+                <!-- ID INI PENTING UNTUK BERITA DARI ADMIN -->
+                <div class="news-grid" id="newsGrid">
+
+                    <!-- BERITA STATIS 1 -->
+                    <article class="news-card">
+                        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80"
+                            alt="Wisata Banten">
+
+                        <div class="news-card-content">
+                            <span class="news-category">Wisata</span>
+
+                            <h3>
+                                Pesona Wisata Banten yang Menarik untuk Dikunjungi
+                            </h3>
+
+                            <p class="news-date">24 November 2026</p>
+                        </div>
+                    </article>
+
+                    <!-- BERITA STATIS 2 -->
+                    <article class="news-card">
+                        <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=80"
+                            alt="Olahraga">
+
+                        <div class="news-card-content">
+                            <span class="news-category">Olahraga</span>
+
+                            <h3>
+                                Berita Olahraga Terkini dan Perkembangan Tim Indonesia
+                            </h3>
+
+                            <p class="news-date">24 November 2026</p>
+                        </div>
+                    </article>
+
+                    <!-- BERITA STATIS 3 -->
+                    <article class="news-card">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80"
+                            alt="Teknologi">
+
+                        <div class="news-card-content">
+                            <span class="news-category">Teknologi</span>
+
+                            <h3>
+                                Perkembangan Teknologi dan AI yang Semakin Pesat
+                            </h3>
+
+                            <p class="news-date">24 November 2026</p>
+                        </div>
+                    </article>
+
+                    <!-- BERITA STATIS 4 -->
+                    <article class="news-card">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80"
+                            alt="Pendidikan">
+
+                        <div class="news-card-content">
+                            <span class="news-category">Education</span>
+
+                            <h3>
+                                Informasi Pendidikan dan Program Terbaru
+                            </h3>
+
+                            <p class="news-date">24 November 2026</p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+
+            <!-- POPULAR NEWS -->
+            <section class="popular-news">
+
+                <div class="popular-header">
+                    <h2>🔥 Terpopuler</h2>
+                    <a href="populer.html">Lihat Semua →</a>
+                </div>
+
+                <div id="popularNewsList">
+
+                    <p class="popular-empty">
+                        Belum ada berita populer.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ABOUT BOX -->
+            <section class="about-box">
+                <h2>InfoKaBS</h2>
+
+                <p>
+                    Informasi Aktual,<br>
+                    Dekat dengan Masyarakat.
+                </p>
+
+                <a href="#">Tentang Kami →</a>
+            </section>
+
+        </aside>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-logo">
+            Info<span>KaBS</span>
+        </div>
+
+        <p>Dari Daerah, untuk Semua.</p>
+
+        <p class="copyright">
+            © 2026 InfoKaBS. Semua hak dilindungi.
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

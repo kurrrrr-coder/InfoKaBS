@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - InfoKaBS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-page">
+
+    <div class="admin-wrapper">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-logo">
+                <h2>InfoKaBS</h2>
+                <span>Admin Panel</span>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="admin.html" class="active">🏠 Dashboard</a>
+                <a href="#form-berita">✍️ Tulis Berita</a>
+                <a href="#daftar-berita">📰 Daftar Berita</a>
+                <a href="#arsip-berita">🗄️ Arsip Berita</a>
+                <a href="index.html">🌐 Lihat Website</a>
+            </nav>
+
+            <div class="admin-sidebar-bottom">
+                <p>Media Informasi</p>
+                <strong>Dari Daerah, untuk Semua.</strong>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN -->
+        <main class="admin-main">
+
+            <!-- TOPBAR -->
+            <header class="admin-topbar">
+                <div>
+                    <h1>Dashboard Redaksi</h1>
+                    <p>Kelola konten berita InfoKaBS</p>
+                </div>
+
+                <div class="admin-user">
+                    <div class="admin-avatar">A</div>
+                    <span>Administrator</span>
+                </div>
+            </header>
+
+
+            <!-- STATISTIK -->
+
+            <!-- STATISTIK -->
+            <section class="admin-stats">
+
+                <div class="admin-stat-card">
+                    <span>Total Berita</span>
+                    <h2 id="totalNews">0</h2>
+                    <p>Semua berita</p>
+                </div>
+
+                <div class="admin-stat-card">
+                    <span>Published</span>
+                    <h2 id="publishedNews">0</h2>
+                    <p>Berita dipublikasikan</p>
+                </div>
+
+                <div class="admin-stat-card">
+                    <span>Draft</span>
+                    <h2 id="draftNews">0</h2>
+                    <p>Berita belum diterbitkan</p>
+                </div>
+
+                <div class="admin-stat-card">
+                    <span>Arsip</span>
+                    <h2 id="archivedNews">0</h2>
+                    <p>Berita yang diarsipkan</p>
+                </div>
+
+                <div class="admin-stat-card">
+                    <span>Total Views</span>
+                    <h2 id="totalViews">0</h2>
+                    <p>Total pembacaan artikel</p>
+                </div>
+
+            </section>
+
+
+            <!-- GRAFIK PENGUNJUNG -->
+            <section class="admin-panel visitor-chart-panel">
+
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>Statistik Pengunjung</h2>
+                        <p>Perkembangan kunjungan artikel InfoKaBS</p>
+                    </div>
+
+                    <div class="visitor-chart-filter">
+                        <button class="active" data-chart-period="7">7 Hari</button>
+                        <button data-chart-period="30">30 Hari</button>
+                    </div>
+                </div>
+
+                <div class="visitor-chart-summary">
+                    <span>Total kunjungan periode ini</span>
+                    <strong id="chartTotalViews">0</strong>
+                </div>
+
+                <div class="visitor-chart-container">
+                    <canvas id="visitorChart"></canvas>
+                </div>
+
+                <p class="visitor-chart-note">
+                    Data berdasarkan riwayat kunjungan artikel.
+                </p>
+
+            </section>
+
+
+            <!-- FORM BERITA -->
+            <section class="admin-panel" id="form-berita">
+
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>Tulis Berita Baru</h2>
+                        <p>Buat artikel untuk pembaca InfoKaBS</p>
+                    </div>
+                </div>
+
+                <form id="newsForm">
+
+                    <div class="admin-form-group">
+                        <label for="newsTitle">Judul Berita</label>
+                        <input type="text" id="newsTitle" placeholder="Masukkan judul berita..." required>
+                    </div>
+
+                    <div class="admin-form-row">
+
+                        <div class="admin-form-group">
+                            <label for="newsCategory">Kategori</label>
+
+                            <select id="newsCategory" required>
+                                <option value="">Pilih kategori</option>
+                                <option>Daerah</option>
+                                <option>Nasional</option>
+                                <option>Viral</option>
+                                <option>Olahraga</option>
+                                <option>Entertainment</option>
+                                <option>Lifestyle</option>
+                                <option>Teknologi</option>
+                                <option>Pendidikan</option>
+                                <option>Ekonomi</option>
+                            </select>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="newsAuthor">Penulis</label>
+                            <input type="text" id="newsAuthor" value="Redaksi InfoKaBS">
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="admin-form-group">
+                        <label for="newsImage">Upload Gambar Berita</label>
+
+                        <input type="file" id="newsImage" accept="image/jpeg,image/png,image/webp">
+
+                        <small class="admin-upload-note">
+                            Format JPG, PNG, atau WebP. Maksimal 5 MB.
+                        </small>
+
+                        <div id="imagePreviewContainer" class="image-preview-container">
+                            <img id="imagePreview" src="" alt="Preview gambar berita">
+                            <button type="button" id="removeImageBtn">
+                                Hapus Gambar
+                            </button>
+                        </div>
+                    </div>
+
+
+
+                    <div class="admin-form-group">
+                        <label for="newsDescription">Deskripsi Singkat</label>
+                        <textarea id="newsDescription" rows="3" placeholder="Ringkasan berita..."></textarea>
+                    </div>
+
+
+                    <div class="admin-form-group">
+                        <label for="newsContent">Isi Berita</label>
+                        <textarea id="newsContent" rows="10" placeholder="Tulis isi berita lengkap di sini..."
+                            required></textarea>
+                    </div>
+
+
+
+                    <div class="admin-form-actions">
+
+                        <button type="button" id="previewNewsBtn" class="admin-btn-secondary">
+                            👁 Preview Berita
+                        </button>
+
+                        <button type="button" id="saveDraftBtn" class="admin-btn-secondary">
+                            Simpan Draft
+                        </button>
+
+                        <button type="submit" class="admin-btn-primary">
+                            🚀 Publikasikan
+                        </button>
+
+                    </div>
+
+
+                </form>
+
+                <div id="newsPreviewModal" class="news-preview-modal">
+
+                    <div class="news-preview-content">
+
+                        <button type="button" id="closePreviewBtn">
+                            ✕
+                        </button>
+
+                        <div id="newsPreviewResult"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DAFTAR BERITA -->
+            <section class="admin-panel" id="daftar-berita">
+
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>Daftar Berita</h2>
+                        <p>Berita yang sudah dibuat</p>
+                    </div>
+                </div>
+
+                <div class="admin-form-group">
+                    <input type="search" id="adminNewsSearch" placeholder="🔍 Cari berita berdasarkan judul...">
+                </div>
+
+                <div id="adminNewsList" class="admin-news-list">
+
+                    <div id="adminNewsList" class="admin-news-list">
+
+                        <div class="admin-empty">
+                            <span>📰</span>
+                            <p>Belum ada berita.</p>
+                        </div>
+
+                    </div>
+
+            </section>
+
+            <!-- ARSIP BERITA -->
+            <section class="admin-panel" id="arsip-berita">
+
+                <div class="admin-panel-heading">
+                    <div>
+                        <h2>Arsip Berita</h2>
+                        <p>Berita lama yang disimpan dalam arsip</p>
+                    </div>
+                </div>
+
+                <div id="adminArchiveList" class="admin-news-list">
+
+                    <div class="admin-empty">
+                        <span>🗄️</span>
+                        <p>Belum ada berita yang diarsipkan.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MODAL KONFIRMASI HAPUS -->
+            <div id="deleteNewsModal" class="delete-news-modal">
+
+                <div class="delete-news-box">
+
+                    <div class="delete-news-icon">🗑️</div>
+
+                    <h2>Hapus Berita?</h2>
+
+                    <p>
+                        Apakah kamu yakin ingin menghapus berita:
+                    </p>
+
+                    <strong id="deleteNewsTitle"></strong>
+
+                    <div class="delete-news-actions">
+
+                        <button type="button" id="cancelDeleteBtn">
+                            Batal
+                        </button>
+
+                        <button type="button" id="confirmDeleteBtn">
+                            Ya, Hapus Berita
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
